@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use ORKA in your work, please cite the software repository."
+title: "ORKA"
+type: software
+license: MIT
+version: 1.0.0
+authors:
+  - family-names: "ORKA"
+    given-names: "Contributors"
+abstract: >
+  ORKA is a lightweight PyTorch toolkit for probing which intermediate
+  feature depth of a frozen backbone is most useful for a downstream task.
+keywords:
+  - computer vision
+  - transfer learning
+  - representation learning
+  - feature extraction
+  - probing
