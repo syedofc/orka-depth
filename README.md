@@ -1,51 +1,61 @@
 # ORKA
 
-ORKA is a small PyTorch toolkit for **probing which intermediate layer of a frozen backbone works best for a downstream task**.
+[![Tests](https://img.shields.io/github/actions/workflow/status/syedofc/orka-depth/tests.yml?branch=main&label=tests)](https://github.com/syedofc/orka-depth/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/syedofc/orka-depth?display_name=tag)](https://github.com/syedofc/orka-depth/releases)
+[![License](https://img.shields.io/github/license/syedofc/orka-depth)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](docs/COMPATIBILITY.md)
 
-Instead of assuming that the final layer is always best, ORKA lets you:
+ORKA is a lightweight PyTorch toolkit for finding which intermediate feature
+depth of a frozen backbone works best for a downstream task.
 
-- extract features from candidate depths
-- train a lightweight probe head for each depth
-- compare scores quickly
-- reuse the best layer in your own training or inference pipeline
+Instead of always defaulting to the final layer, ORKA helps you compare early,
+mid, and late representations with a small probing workflow that is easy to
+reuse in your own project.
 
-This public release is designed to be **usable and honest**. It packages the reusable library API, examples, tests, and docs. It does **not** claim to be the full experimental reproduction repository.
+![ORKA concept](assets/orka_concept.png)
 
-## Why It Has Potential
+## Why ORKA
 
-ORKA has the most potential as a **research utility and workflow accelerator**.
+ORKA helps answer one practical question quickly:
 
-Good fits:
+**Which feature depth should I trust before I spend time on a full downstream
+training run?**
 
-- fast feature-depth sweeps before expensive downstream training
-- educational demos for representation analysis
-- lightweight transfer-learning baselines for labs and students
-- architecture comparison studies across frozen backbones
-- internal model-inspection tooling inside larger vision projects
+That makes it useful for:
 
-Less strong fits today:
+- fast feature-depth sweeps before expensive fine-tuning
+- frozen-backbone comparison studies across architectures
+- internal model-inspection tooling for larger vision projects
+- teaching and lab workflows around representation analysis
+- lightweight transfer-learning baselines
 
-- full benchmark-faithful evaluation for detection or pose
-- production inference serving
-- end-to-end task training frameworks
+## Highlights
 
-That positioning matters. As a clean probing toolkit, ORKA is useful and believable.
+| Capability | Why it matters |
+|---|---|
+| `FeatureExtractor` | Pull pooled features or raw activations from intermediate layers |
+| `find_optimal_depth` | Run a lightweight probe sweep across candidate depths |
+| `orka-validate` | Verify Python, torch, torchvision, NumPy, and CUDA visibility |
+| Synthetic examples | Let users smoke-test the package without downloading a dataset |
+| Tests and packaging | Keep the public release installable, versioned, and easier to trust |
 
-## What This Repo Includes
+## Install
 
-- A lightweight feature extractor for ResNet, ConvNeXt, MobileNet, and block-based models such as ViT-style backbones
-- A depth-search routine for fast linear or regression-style probing
-- Small CLI tools for installation validation and synthetic smoke tests
-- Example scripts for classification and pose-style regression tasks
-- Unit tests and basic packaging metadata
-
-## Installation
+Install directly from GitHub:
 
 ```bash
+pip install "git+https://github.com/syedofc/orka-depth.git"
+```
+
+Install from a local clone:
+
+```bash
+git clone https://github.com/syedofc/orka-depth.git
+cd orka-depth
 pip install -e .
 ```
 
-For development tools:
+Install development tools:
 
 ```bash
 pip install -e ".[dev]"
@@ -70,29 +80,39 @@ Current package metadata:
 Recommended setup for the least friction:
 
 - Python `3.10` or `3.11`
-- a matching `torch` and `torchvision` pair installed from the official PyTorch selector
+- a matched `torch` and `torchvision` pair from the official PyTorch selector
 
-CI / intended support matrix:
+Release smoke-tested locally with:
 
-- Python `3.9`, `3.10`, `3.11`, `3.12`
+- Python `3.12.11`
+- torch `2.9.1+cu128`
+- torchvision `0.24.1+cu128`
 
-Important:
+Run `orka-validate` after install to confirm the exact versions on your
+machine.
 
-- Do not mix arbitrary `torch` and `torchvision` versions.
-- Install them as a matched pair from PyTorch first, then install ORKA.
-- Run `orka-validate` after install to confirm the exact versions on your machine.
+Full version guidance lives in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
-## Quick Example
+## Quick Start
 
 ```python
 import torch
 from torch.utils.data import DataLoader, TensorDataset
 
-from orka import FeatureExtractor, find_optimal_depth
+from orka import (
+    FeatureExtractor,
+    find_optimal_depth,
+    get_available_layers,
+    suggest_depths_for_task,
+)
 from orka.models import create_torchvision_model
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model = create_torchvision_model("resnet18", pretrained=False).to(device)
+model.eval()
+
+print("Available probe layers:", get_available_layers(model))
+candidate_depths = suggest_depths_for_task("classification")
 
 images = torch.randn(128, 3, 224, 224)
 labels = torch.randint(0, 10, (128,))
@@ -102,23 +122,26 @@ result = find_optimal_depth(
     model=model,
     val_loader=loader,
     task_type="classification",
-    depths=[10, 20, 30, 40, 50],
+    depths=candidate_depths,
     device=device,
     num_epochs=3,
 )
 
-print(result.best_depth, result.best_layer)
+print("Best depth:", result.best_depth)
+print("Best layer:", result.best_layer)
+print("Scores:", result.all_scores)
 
 extractor = FeatureExtractor(model, result.best_layer)
 features = extractor(images[:8].to(device))
-print(features.shape)
+print("Feature shape:", tuple(features.shape))
 ```
 
-By default, `FeatureExtractor` returns pooled 2D features, which is convenient for probe heads. Set `pooling=None` if you want raw activations.
+By default, `FeatureExtractor` returns pooled 2D features, which is convenient
+for probe heads. Set `pooling=None` if you want raw activations.
 
 ## Command Line
 
-Validate installation:
+Validate the install:
 
 ```bash
 orka-validate
@@ -130,16 +153,34 @@ Run a synthetic depth probe:
 orka-find --model resnet18 --task classification --depths 10,20,30,40,50
 ```
 
-The CLI is mainly a smoke-test and onboarding tool. For real use, plug in your own dataloaders.
+The CLI is intentionally small. It is best used for smoke tests and onboarding.
+For real experiments, plug in your own dataloaders and metrics.
 
-## Supported Layer Patterns
+## Supported Layer Layouts
 
-ORKA currently handles the most common backbone layouts:
+| Backbone pattern | Example layer names |
+|---|---|
+| ResNet-style CNNs | `layer1`, `layer2`, `layer3`, `layer4` |
+| Stage-based backbones | `stages.0`, `stages.1`, `stages.2`, ... |
+| Transformer-style blocks | `blocks.0`, `blocks.1`, `blocks.2`, ... |
+| Feature-list architectures | `features.0`, `features.1`, `features.2`, ... |
 
-- `layer1` to `layer4` for ResNet-style models
-- `stages.0`, `stages.1`, ... for stage-based models such as ConvNeXt
-- `blocks.0`, `blocks.1`, ... for transformer-style backbones
-- `features.0`, `features.1`, ... for feature-list architectures
+## What ORKA Is And Is Not
+
+Strong fit:
+
+- a reusable probing utility for frozen backbones
+- a quick decision tool before deeper downstream training
+- a compact research or lab package with a small public API
+
+Not the goal of this release:
+
+- a production inference framework
+- a benchmark-faithful detection or pose suite
+- a full paper reproduction repository
+- a large end-to-end training platform
+
+That boundary is intentional. ORKA is strongest when it stays focused.
 
 ## Repo Layout
 
@@ -148,23 +189,15 @@ orka/
   core/
     extractor.py
     search.py
+  models/
+  utils/
   cli.py
-  models.py
 examples/
   example_classification.py
   example_pose.py
 tests/
 docs/
 ```
-
-## Release Scope
-
-This repo is intended to be a **clean public library release**. A few important boundaries:
-
-- It focuses on the reusable probing API, not the full paper pipeline.
-- The example scripts use synthetic data so they can run anywhere.
-- `detection` and `pose` tasks are treated as regression-style probes in this release.
-- If you need benchmark-faithful evaluation, use your own task-specific metrics and datasets on top of the extracted features.
 
 ## Documentation
 
@@ -189,6 +222,12 @@ Format and lint:
 ```bash
 black orka tests examples
 flake8 orka tests examples
+```
+
+Build release artifacts:
+
+```bash
+python -m build
 ```
 
 ## License
