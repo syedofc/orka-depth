@@ -1,10 +1,9 @@
 # Release Notes
 
-## v1.0.0
+## v1.0.1
 
-ORKA v1.0.0 is the first public release of `orka-depth`, a lightweight PyTorch
-toolkit for probing which intermediate feature depth of a frozen backbone works
-best for a downstream task.
+ORKA v1.0.1 is a metadata and citation update release for `orka-depth`,
+prepared specifically to support cleaner archival and DOI minting workflows.
 
 Repository:
 
@@ -12,26 +11,22 @@ Repository:
 
 Release highlights:
 
-- reusable feature extraction helpers for common backbone layouts
-- depth probing for classification and regression-style tasks
-- CLI smoke tests for installation validation
-- cleaned examples, docs, and compatibility guidance
-- unit tests and CI-backed packaging
+- improved `CITATION.cff` metadata with real author information
+- added ORCID and affiliation for research attribution
+- added `.zenodo.json` metadata for Zenodo software archiving
+- aligned the software version metadata with the DOI-ready release tag
 
 Included in this release:
 
-- `FeatureExtractor` for pooled or raw intermediate activations
-- `find_optimal_depth` for lightweight probe sweeps
-- `orka-validate` and `orka-find` command-line entry points
-- classification and pose-style synthetic examples
-- documentation for install, compatibility, API usage, and roadmap
+- GitHub citation metadata for the repository landing page
+- Zenodo-specific software metadata for release archiving
+- updated version metadata for the public package
 
 Practical scope:
 
-- classification is the clearest out-of-the-box probe path
-- pose and detection are treated as regression-style probe flows in this release
-- the repository is positioned as a reusable toolkit, not a full paper
-  reproduction package
+- this is a metadata-focused patch release
+- it keeps the same software scope as `v1.0.0`
+- it is the recommended release to archive for DOI generation
 
 Quick start:
 

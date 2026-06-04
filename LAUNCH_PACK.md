@@ -6,9 +6,9 @@ live ORKA release.
 ## Live Release Status
 
 - Repository: https://github.com/syedofc/orka-depth
-- Release: https://github.com/syedofc/orka-depth/releases/tag/v1.0.0
+- Release: https://github.com/syedofc/orka-depth/releases/tag/v1.0.1
 - Default branch: `main`
-- Latest public tag: `v1.0.0`
+- Latest public tag: `v1.0.1`
 
 ## Final Repository Choice
 
@@ -74,7 +74,7 @@ Prepare public release: ORKA v1.0.0
 ### Current Release Tag
 
 ```text
-v1.0.0
+v1.0.1
 ```
 
 ## Release Copy
@@ -82,28 +82,26 @@ v1.0.0
 ### Release Title
 
 ```text
-ORKA v1.0.0
+ORKA v1.0.1
 ```
 
 ### Release Body
 
 ```markdown
-ORKA v1.0.0 is the first public release of `orka-depth`, a lightweight PyTorch toolkit for probing which intermediate feature depth of a frozen backbone works best for a downstream task.
+ORKA v1.0.1 is a metadata and citation update release for `orka-depth`, prepared specifically to support cleaner archival and DOI minting workflows.
 
 Highlights:
 
-- reusable feature extraction helpers for common backbone layouts
-- lightweight depth search utilities
-- CLI smoke tests for install verification
-- cleaned examples, tests, and documentation
-- compatibility guidance for Python, PyTorch, and torchvision versions
+- improved `CITATION.cff` metadata with real author information
+- added ORCID and affiliation for research attribution
+- added `.zenodo.json` metadata for Zenodo software archiving
+- aligned version metadata with the DOI-ready release tag
 
 Notes:
 
-- this release focuses on reusable probing utilities
-- it is not positioned as a full paper reproduction repository
-- classification is the clearest out-of-the-box path in the public package
-- pose and detection are treated as regression-style probe flows in this release
+- this is a metadata-focused patch release
+- it keeps the same software scope as `v1.0.0`
+- it is the recommended release to archive for DOI generation
 ```
 
 ## Suggested Pinned Issue
@@ -134,7 +132,7 @@ The goal is to keep ORKA strong as a depth-probing toolkit before expanding scop
 ```bash
 git remote add origin https://github.com/syedofc/orka-depth.git
 git push -u origin main
-git push origin v1.0.0
+git push origin v1.0.1
 ```
 
 ## Suggested LinkedIn Post
@@ -147,7 +145,7 @@ Instead of always assuming the final layer is best, ORKA helps compare candidate
 The public release focuses on a clean, usable toolkit with docs, examples, tests, compatibility guidance, and install validation.
 
 Repository: https://github.com/syedofc/orka-depth
-Release: https://github.com/syedofc/orka-depth/releases/tag/v1.0.0
+Release: https://github.com/syedofc/orka-depth/releases/tag/v1.0.1
 ```
 
 ## Suggested X Post

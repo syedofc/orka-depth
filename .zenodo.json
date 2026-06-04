@@ -1,0 +1,23 @@
+{
+  "title": "ORKA",
+  "version": "1.0.1",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "description": "ORKA is a lightweight PyTorch toolkit for probing which intermediate feature depth of a frozen backbone is most useful for a downstream task.",
+  "creators": [
+    {
+      "name": "Hamza, Syed Amir",
+      "affiliation": "Hochschule Heilbronn",
+      "orcid": "0009-0007-6617-1215"
+    }
+  ],
+  "keywords": [
+    "computer vision",
+    "transfer learning",
+    "representation learning",
+    "feature extraction",
+    "probing"
+  ]
+}

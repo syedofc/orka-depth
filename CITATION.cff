@@ -1,15 +1,21 @@
 cff-version: 1.2.0
-message: "If you use ORKA in your work, please cite the software repository."
+message: "If you use ORKA in your work, please cite the software release below."
 title: "ORKA"
 type: software
+version: 1.0.1
+date-released: 2026-06-04
 license: MIT
-version: 1.0.0
-authors:
-  - family-names: "ORKA"
-    given-names: "Contributors"
 abstract: >
   ORKA is a lightweight PyTorch toolkit for probing which intermediate
   feature depth of a frozen backbone is most useful for a downstream task.
+url: "https://github.com/syedofc/orka-depth"
+repository-code: "https://github.com/syedofc/orka-depth"
+authors:
+  - family-names: "Hamza"
+    given-names: "Syed Amir"
+    affiliation: "Hochschule Heilbronn"
+    orcid: "https://orcid.org/0009-0007-6617-1215"
+    email: "syed.ofc@gmail.com"
 keywords:
   - computer vision
   - transfer learning

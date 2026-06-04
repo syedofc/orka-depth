@@ -5,24 +5,24 @@
 Use semantic versioning, for example:
 
 ```text
-v1.0.0
+v1.0.1
 ```
 
 ## Suggested Release Title
 
 ```text
-ORKA v1.0.0
+ORKA v1.0.1
 ```
 
 ## Suggested Release Description
 
 ```text
-Initial public release of the ORKA depth-probing toolkit.
+DOI-ready metadata and citation update for the ORKA depth-probing toolkit.
 
 Includes:
-- feature extraction helpers for common PyTorch backbones
-- lightweight depth search utilities
-- examples, tests, and documentation
+- improved CITATION.cff metadata
+- Zenodo archiving metadata
+- ORCID and affiliation attribution
 ```
 
 For the full public-facing copy set, see [LAUNCH_PACK.md](LAUNCH_PACK.md).
