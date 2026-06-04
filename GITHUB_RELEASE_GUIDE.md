@@ -5,24 +5,24 @@
 Use semantic versioning, for example:
 
 ```text
-v1.0.1
+v1.0.2
 ```
 
 ## Suggested Release Title
 
 ```text
-ORKA v1.0.1
+ORKA v1.0.2
 ```
 
 ## Suggested Release Description
 
 ```text
-DOI-ready metadata and citation update for the ORKA depth-probing toolkit.
+Zenodo-trigger patch release for the ORKA depth-probing toolkit.
 
 Includes:
-- improved CITATION.cff metadata
+- release event for Zenodo ingestion
+- DOI-ready citation metadata
 - Zenodo archiving metadata
-- ORCID and affiliation attribution
 ```
 
 For the full public-facing copy set, see [LAUNCH_PACK.md](LAUNCH_PACK.md).

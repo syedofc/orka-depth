@@ -1,9 +1,9 @@
 # Release Notes
 
-## v1.0.1
+## v1.0.2
 
-ORKA v1.0.1 is a metadata and citation update release for `orka-depth`,
-prepared specifically to support cleaner archival and DOI minting workflows.
+ORKA v1.0.2 is a Zenodo-trigger patch release for `orka-depth`, published to
+ensure the repository emits a fresh GitHub release event for DOI archival.
 
 Repository:
 
@@ -11,22 +11,15 @@ Repository:
 
 Release highlights:
 
-- improved `CITATION.cff` metadata with real author information
-- added ORCID and affiliation for research attribution
-- added `.zenodo.json` metadata for Zenodo software archiving
-- aligned the software version metadata with the DOI-ready release tag
-
-Included in this release:
-
-- GitHub citation metadata for the repository landing page
-- Zenodo-specific software metadata for release archiving
-- updated version metadata for the public package
+- bumps the public software version to `1.0.2`
+- preserves the DOI-ready citation and Zenodo metadata added in `v1.0.1`
+- provides a fresh release snapshot for Zenodo ingestion
 
 Practical scope:
 
-- this is a metadata-focused patch release
-- it keeps the same software scope as `v1.0.0`
-- it is the recommended release to archive for DOI generation
+- this is a release-trigger patch
+- it does not change the software scope of ORKA
+- it is the recommended release to use for Zenodo DOI minting
 
 Quick start:
 

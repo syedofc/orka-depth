@@ -6,9 +6,9 @@ live ORKA release.
 ## Live Release Status
 
 - Repository: https://github.com/syedofc/orka-depth
-- Release: https://github.com/syedofc/orka-depth/releases/tag/v1.0.1
+- Release: https://github.com/syedofc/orka-depth/releases/tag/v1.0.2
 - Default branch: `main`
-- Latest public tag: `v1.0.1`
+- Latest public tag: `v1.0.2`
 
 ## Final Repository Choice
 
@@ -74,7 +74,7 @@ Prepare public release: ORKA v1.0.0
 ### Current Release Tag
 
 ```text
-v1.0.1
+v1.0.2
 ```
 
 ## Release Copy
@@ -82,25 +82,24 @@ v1.0.1
 ### Release Title
 
 ```text
-ORKA v1.0.1
+ORKA v1.0.2
 ```
 
 ### Release Body
 
 ```markdown
-ORKA v1.0.1 is a metadata and citation update release for `orka-depth`, prepared specifically to support cleaner archival and DOI minting workflows.
+ORKA v1.0.2 is a Zenodo-trigger patch release for `orka-depth`, published to ensure the repository emits a fresh GitHub release event for DOI archival.
 
 Highlights:
 
-- improved `CITATION.cff` metadata with real author information
-- added ORCID and affiliation for research attribution
-- added `.zenodo.json` metadata for Zenodo software archiving
-- aligned version metadata with the DOI-ready release tag
+- bumps the public software version to `1.0.2`
+- preserves the DOI-ready citation and Zenodo metadata added in `v1.0.1`
+- provides a fresh release snapshot for Zenodo ingestion
 
 Notes:
 
-- this is a metadata-focused patch release
-- it keeps the same software scope as `v1.0.0`
+- this is a release-trigger patch
+- it does not change the software scope of ORKA
 - it is the recommended release to archive for DOI generation
 ```
 
@@ -132,7 +131,7 @@ The goal is to keep ORKA strong as a depth-probing toolkit before expanding scop
 ```bash
 git remote add origin https://github.com/syedofc/orka-depth.git
 git push -u origin main
-git push origin v1.0.1
+git push origin v1.0.2
 ```
 
 ## Suggested LinkedIn Post
@@ -145,7 +144,7 @@ Instead of always assuming the final layer is best, ORKA helps compare candidate
 The public release focuses on a clean, usable toolkit with docs, examples, tests, compatibility guidance, and install validation.
 
 Repository: https://github.com/syedofc/orka-depth
-Release: https://github.com/syedofc/orka-depth/releases/tag/v1.0.1
+Release: https://github.com/syedofc/orka-depth/releases/tag/v1.0.2
 ```
 
 ## Suggested X Post
